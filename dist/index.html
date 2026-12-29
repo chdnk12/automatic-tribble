@@ -11,13 +11,13 @@
 <main><div class="hero" id="start"><div class="wrap">
 <header><a class="brand" href="#start"><img src="znak.svg" alt="">Czytamy razem</a>
 <nav id="menu"><a href="#start">O e-booku</a><a href="#srodek">Co w środku?</a><a href="#dla-kogo">Dla kogo?</a><a href="#faq">FAQ</a></nav>
-<a href="#oferta" class="pill top"><svg><use href="#bag"/></svg>Kup teraz</a>
+<a data-zakup class="pill top"><svg><use href="#bag"/></svg>Kup teraz</a>
 <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></header>
 <div class="intro"><div class="copy">
 <div class="label"><i></i>E-book dla rodziców dzieci 5–8 lat</div>
 <h1>Zna litery,<br>ale nie <span>czyta?<svg viewBox="0 0 260 20" preserveAspectRatio="none"><path d="M3 16 Q100 -4 257 9 Q143 6 4 19Z" fill="#ffda91"/></svg></span></h1>
 <p>Pomóż dziecku połączyć głoski w sylaby i przeczytać pierwsze zdania. W poradniku znajdziesz plan 21 krótkich spotkań i gotowe ćwiczenia do pracy w domu.</p>
-<div class="actions"><a class="pill" href="#oferta">Kup teraz <svg><use href="#arrow"/></svg></a><a href="#podglad" class="sample"><svg><use href="#pages"/></svg>Zajrzyj do środka</a></div>
+<div class="actions"><a class="pill" data-zakup>Kup teraz <svg><use href="#arrow"/></svg></a><a href="#podglad" class="sample"><svg><use href="#pages"/></svg>Zajrzyj do środka</a></div>
 </div>
 <div class="stage"><div class="book"><img src="img/1.webp" fetchpriority="high" alt="Okładka e-booka Zna litery, ale nie czyta? z lisami czytającymi książkę"></div>
 <div aria-hidden="true"><b class="tile t1">m</b><b class="tile t2">a</b><b class="tile t3">ma</b></div>
@@ -38,7 +38,7 @@
 <div id="podglad"><button class="sheet" aria-label="Powiększ stronę"><img src="img/4.webp" alt="Od której karty zacząć?" loading="lazy"><b>＋</b></button><div class="controls"></div></div></section></div>
 <section class="wrap split" id="dla-kogo"><div><small>Dla kogo?</small><h2>Na jakim etapie jest Twoje dziecko?</h2><p>Poradnik powstał dla rodziców dzieci w wieku 5–8 lat, które znają już część liter. Możecie zacząć od miejsca, w którym przydaje się Twoja pomoc.</p></div>
 <div class="list"><h3>Literuje i czeka na podpowiedź</h3><p>Dowiesz się, jak pokazać brzmienie głoski i kiedy zacząć od zabawy ze słuchu.</p><h3>Zgaduje końcówki wyrazów</h3><p>Nauczysz się skracać zadanie, żeby dziecko mogło przyjrzeć się tylko tej części, która sprawia trudność.</p><h3>Czyta, ale gubi sens zdania</h3><p>Dostaniesz pytania do tekstu. W dzienniku zaznaczysz, kiedy wystarczyło wskazanie słowa, a kiedy pomogło wspólne czytanie.</p></div></section>
-<section class="wrap split offer" id="oferta"><div class="book"><img loading="lazy" src="img/1.webp" alt="Okładka poradnika"></div><div><small>Poradnik i zeszyt ćwiczeń</small><h2>Zna litery, ale nie czyta?</h2><p>Jeden plik PDF, 38 stron. W środku plan 21 spotkań, karty do druku, wycinanki, dwie czytanki i dziennik do zapisywania postępów.</p><strong id="price">Cena w zł do uzupełnienia</strong><button class="pill" id="buy">Kup teraz <svg><use href="#bag"/></svg></button><p class="delivery"></p></div></section>
+<section class="wrap split offer" id="oferta"><div class="book"><img loading="lazy" src="img/1.webp" alt="Okładka poradnika"></div><div><small>Poradnik i zeszyt ćwiczeń</small><h2>Zna litery, ale nie czyta?</h2><p>Jeden plik PDF, 38 stron. W środku plan 21 spotkań, karty do druku, wycinanki, dwie czytanki i dziennik do zapisywania postępów.</p><strong id="price"></strong><a class="pill" id="buy" data-zakup>Kup teraz <svg><use href="#bag"/></svg></a><p class="delivery"></p></div></section>
 <section class="wrap" id="faq"><small>FAQ</small><h2>Najczęstsze pytania</h2>
 <details><summary>W jakim formacie jest e-book?</summary><p>To jeden plik PDF w formacie A4 z aktywnym spisem treści. Oferta obejmuje wyłącznie wersję cyfrową.</p></details>
 <details><summary>Jak otrzymam e-book po zakupie?</summary><p class="delivery"></p></details>
@@ -48,4 +48,4 @@
 <details><summary>Czy musimy skończyć w 21 dni?</summary><p>Nie. Możecie powtarzać karty i rozłożyć jedno spotkanie na kilka dni. Tempo zależy od dziecka.</p></details></section></main>
 <footer><div class="wrap"><a class="brand" href="#start"><img src="znak.svg" alt="">Czytamy razem</a><div id="dane"></div><div id="prawo"></div></div></footer>
 <dialog id="reader" aria-label="Podgląd stron"><div class="controls"></div><div class="zoom"><img alt=""></div></dialog>
-<dialog id="demo"><h3>Wersja demonstracyjna</h3><p>Sprzedaż nie została jeszcze uruchomiona. Nie przyjmujemy zamówień ani płatności.</p><button class="pill">Zamknij</button></dialog></body></html>
+</body></html>

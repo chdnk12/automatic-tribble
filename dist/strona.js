@@ -32,8 +32,9 @@ function url(s){try{return new URL(s).protocol==='https:'}catch{return false}}
 const price=Number.isFinite(cfg.cena)&&cfg.cena>0;
 if(price)q('#price').textContent=cfg.cena.toLocaleString('pl-PL',{style:'currency',currency:'PLN'});
 function field(id,label,value,href){
+ if(!value&&!href)return;
  const el=document.createElement(href?'a':'span');
- el.textContent=label+(value?' · '+value:href?'':' · do uzupełnienia');
+ el.textContent=label+(value?' · '+value:'');
  if(href)el.href=href;
  q(id).append(el)
 }
@@ -41,7 +42,6 @@ field('#dane','Sprzedawca',cfg.sprzedawca);
 field('#dane','Kontakt',cfg.email,cfg.email?'mailto:'+cfg.email:null);
 const docs=[['Regulamin sklepu',cfg.regulamin],['Polityka prywatności',cfg.prywatnosc],['Prawa konsumenta',cfg.prawaKonsumenta]];
 docs.forEach(([label,link])=>field('#prawo',label,'',url(link)?link:null));
-const ready=price&&url(cfg.koszyk)&&cfg.dostawa.trim()&&cfg.sprzedawca.trim()&&cfg.email.includes('@')&&docs.every(d=>url(d[1]));
-document.querySelectorAll('.delivery').forEach(el=>el.textContent=ready?cfg.dostawa:'Wersja demonstracyjna. Sprzedaż jest wyłączona. Sposób dostarczenia pliku po płatności wymaga potwierdzenia.');
-q('#buy').onclick=()=>ready?location.assign(cfg.koszyk):q('#demo').showModal();
-q('#demo button').onclick=()=>q('#demo').close();
+document.querySelectorAll('[data-zakup]').forEach(link=>{link.href=cfg.koszyk});
+q('#oferta .delivery').textContent='Płatność obsługuje Naffy.';
+q('#faq .delivery').textContent='Po opłaceniu zamówienia dostęp do pliku PDF uzyskasz za pośrednictwem Naffy.';

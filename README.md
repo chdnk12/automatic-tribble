@@ -2,12 +2,11 @@
 
 Otwórz dist/index.html w przeglądarce. Strona działa bez instalacji i kompilacji.
 
-## Uruchomienie sprzedaży
+## Sprzedaż przez Naffy
 
-1. W Naffy lub Easycart utwórz produkt cyfrowy, ustaw cenę w PLN i skonfiguruj udostępnienie pliku dopiero po płatności. Pełny PDF prześlij wyłącznie do platformy sprzedażowej. Nie zapisuj go w repozytorium ani na hostingu strony.
-2. W dist/oferta.js wklej adres HTTPS do koszyka pomiędzy cudzysłowami w polu koszyk. Zastąp null w polu cena liczbą bez cudzysłowów i symbolu waluty. Dla groszy użyj kropki.
-3. W polu dostawa wpisz potwierdzony sposób odbioru pliku pełnym zdaniem. Podaj dane sprzedawcy, e-mail oraz adresy HTTPS do regulaminu, polityki prywatności i informacji o prawach konsumenta. Wpisane wartości są publiczne. Nie wpisuj kluczy ani haseł.
-4. Dopiero po wypełnieniu wszystkich pól przycisk w ofercie przekieruje do koszyka. Sprawdź cenę, adres docelowy i odbiór pliku w trybie testowym operatora przed startem sprzedaży.
+W dist/oferta.js pole koszyk zawiera wspólny adres dla trzech przycisków zakupu. Pole cena określa cenę w złotych na stronie. Przy zmianach zaktualizuj cenę również w Naffy. Pełny PDF przechowuj tylko na platformie sprzedażowej.
+
+Dane sprzedawcy, e-mail i adresy HTTPS do dokumentów w stopce uzupełnij w tym samym pliku. Puste pola pozostają ukryte. Sprawdź płatność i odbiór pliku po stronie Naffy.
 
 ## Publikacja
 

@@ -1,0 +1,4 @@
+*.[pP][dD][fF]
+upload/
+.env*
+node_modules/

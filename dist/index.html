@@ -46,6 +46,90 @@
 <details><summary>Czy potrzebuję drukarki?</summary><p>Nie. Kartoniki możesz przygotować odręcznie. Jeśli drukujesz, wybierz A4 i skalę 100%, a arkusze ze stron 30–32 wydrukuj jednostronnie.</p></details>
 <details><summary>Czy poradzę sobie bez doświadczenia?</summary><p>Tak. Poradnik pokazuje, jak przeprowadzić pierwsze spotkanie, co powiedzieć i kiedy zrobić przerwę. Ćwiczenia służą domowej nauce i nie pozwalają diagnozować dysleksji.</p></details>
 <details><summary>Czy musimy skończyć w 21 dni?</summary><p>Nie. Możecie powtarzać karty i rozłożyć jedno spotkanie na kilka dni. Tempo zależy od dziecka.</p></details></section></main>
-<footer><div class="wrap"><a class="brand" href="#start"><img src="znak.svg" alt="">Czytamy razem</a><div id="dane"></div><div id="prawo"></div></div></footer>
+<footer><div class="wrap"><a class="brand" href="#start"><img src="znak.svg" alt="">Czytamy razem</a><div id="dane"></div><div id="prawo"><button hidden id="cookie-edit">Ustawienia cookies</button></div></div></footer>
 <dialog id="reader" aria-label="Podgląd stron"><div class="controls"></div><div class="zoom"><img alt=""></div></dialog>
+<style>
+#cookie-edit{text-decoration:underline;text-underline-offset:3px}
+#cookie-box{position:fixed;inset:auto 0 16px;margin:auto;width:min(94%,660px);max-height:88dvh;overflow:auto;background:#fffaf6;color:#422933;border:1px solid #e6d6d3;border-radius:20px;box-shadow:0 6px 45px #30152144;padding:20px 24px;font:15px/1.45 DM,Arial,sans-serif;z-index:9999}
+#cookie-box strong{font-size:19px}
+#cookie-box p{margin:7px 0 14px}
+#cookie-box a{text-decoration:underline}
+#cookie-box div{display:flex;gap:10px;flex-wrap:wrap}
+#cookie-box button{flex:1 1 175px;background:#783b49;color:white;border-radius:30px;font-weight:bold;padding:11px 12px}
+#cookie-box button:hover{background:#562634}
+#cookie-box button:focus-visible{outline:3px solid #007875;outline-offset:2px}
+@media(max-width:480px){#cookie-box{padding:16px;bottom:8px}}
+</style>
+<aside id="cookie-box" hidden aria-labelledby="cookie-title">
+<strong id="cookie-title">Czy zgadzasz się na pomiar reklam?</strong>
+<p>Za Twoją zgodą włączymy Piksel Meta i marketingowe pliki cookies. Meta otrzyma dane o wizycie, adresie strony i urządzeniu, aby mierzyć skuteczność reklam i je dopasowywać. Możesz odmówić i nadal korzystać ze strony. Wybór zapamiętamy na 6 miesięcy. Zmienisz go w stopce. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Prywatność w Meta</a></p>
+<div><button id="cookie-no">Odmawiam</button><button id="cookie-yes">Zgadzam się</button></div>
+</aside>
+<script>
+(() => {
+  const box = document.getElementById('cookie-box');
+  const edit = document.getElementById('cookie-edit');
+  const key = 'czytamy.marketing.v1';
+  const id = '1465608905735153';
+  let active = false;
+  function read() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(key));
+      if (choice && choice.until > Date.now() && typeof choice.ok === 'boolean') return choice.ok;
+    } catch {}
+    return null;
+  }
+  function enable() {
+    if (active) return;
+    active = true;
+    const pixel = window.fbq = function() {
+      if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+      else pixel.queue.push(arguments);
+    };
+    window._fbq = pixel;
+    pixel.push = pixel;
+    pixel.loaded = true;
+    pixel.version = '2.0';
+    pixel.queue = [];
+    pixel('set', 'autoConfig', false, id);
+    pixel('init', id);
+    pixel('track', 'PageView');
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
+  function disable() {
+    if (active) window.fbq('consent','revoke');
+    for (const name of ['_fbp','_fbc']) {
+      const del = name + '=; Max-Age=0; Path=/';
+      document.cookie = del;
+      document.cookie = del + '; Domain=' + location.hostname;
+    }
+    if (active) location.reload();
+  }
+  function choose(ok) {
+    const expiry = new Date();
+    expiry.setMonth(expiry.getMonth()+6);
+    try { localStorage.setItem(key, JSON.stringify({ok,until:+expiry})); } catch {}
+    box.hidden = true;
+    if (ok) enable(); else disable();
+  }
+  edit.hidden = false;
+  edit.onclick = () => {
+    box.hidden = false;
+    document.getElementById('cookie-no').focus({preventScroll:true});
+  };
+  document.getElementById('cookie-no').onclick = () => choose(false);
+  document.getElementById('cookie-yes').onclick = () => choose(true);
+  function sync() {
+    const ok = read();
+    box.hidden = ok !== null;
+    if (ok) enable(); else if (active) disable();
+  }
+  window.addEventListener('storage', e => { if (!e.key || e.key === key) sync(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  sync();
+})();
+</script>
 </body></html>
